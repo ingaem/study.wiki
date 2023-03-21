@@ -147,6 +147,22 @@ num1을 증가시키는 것과 num2를 증가시키는 것은 같은 메모리 �
 
 02-5 new & delete
 -----------------
+malloc과 free 대신 new와 delete를 이용하여 동적할당
+```c++
+int* ptr1 = (int*)malloc(sizeof(int) * n); //C
+free(ptr1);
+
+int* ptr2 = new int[n] //C++
+delete []ptr2;
+```
+malloc과 new를 통해 동적할당하는 방식은 내부적으로 차이가 있으므로 주의해야됨(추후에 배움)   
+다음과 같이 힙 영역에 대한 접근을 참조자로도 할 수 있음을 주목해자.
+```c++
+int *ptr = new int;
+int &ref = *ptr;
+ref = 20;
+cout<<ref; //20출력
+```
 
 02-6 C++에서 C언어 표준함수 호출
 -------------------
